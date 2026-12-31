@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,9 +20,8 @@ jobs:
         env:
           QUERY_DEFAULT_USER: lake
           QUERY_DEFAULT_PASSWORD: lake
-          # These adapter tests do not exercise object storage. Avoid the retired
-          # MinIO download endpoint used by the image bootstrap.
-          QUERY_STORAGE_TYPE: fs
+          # The nightly image no longer supports fs. This test service is disposable.
+          QUERY_STORAGE_TYPE: memory
         ports:
           - 8000:8000
     steps:
